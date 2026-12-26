@@ -48,14 +48,28 @@ function getLocalLanIp() {
   return "127.0.0.1";
 }
 
-function setCorsHeaders(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
+// Host names a public website cannot point at this relay through DNS rebinding:
+// IPv4 literals, single-label names (localhost, raspberrypi), *.local, or the bind host.
+function isTrustedHostHeader(hostHeader, bindHost) {
+  const m = /^([A-Za-z0-9._-]+)(?::\d{1,5})?$/.exec(hostHeader || "");
+  if (!m) return false;
+  const name = m[1].toLowerCase();
+  return (
+    /^(\d{1,3}\.){3}\d{1,3}$/.test(name) ||
+    !name.includes(".") ||
+    name.endsWith(".local") ||
+    name === bindHost.toLowerCase()
+  );
+}
+
+// Browsers send Origin on cross-site reads and on every POST. The Roku channel and
+// curl send none, so a missing Origin is allowed.
+function isSameOriginOrAbsent(req) {
+  const { origin, host } = req.headers;
+  return origin === undefined || origin.toLowerCase() === `http://${host}`.toLowerCase();
 }
 
 function sendJson(res, statusCode, payload) {
-  setCorsHeaders(res);
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
     "Content-Type": "application/json; charset=utf-8",
@@ -82,7 +96,6 @@ function proxyToRoku({ rokuIp, rokuPort, method, targetPath, res }) {
       proxyRes.on("data", (chunk) => chunks.push(chunk));
       proxyRes.on("end", () => {
         const body = Buffer.concat(chunks);
-        setCorsHeaders(res);
         const headers = {
           "Content-Length": body.length,
         };
@@ -505,10 +518,9 @@ export function createRelayServer({ rokuIp, rokuPort = 8060, bindHost = "0.0.0.0
     const rawPath = qIdx >= 0 ? rawUrl.slice(0, qIdx) : rawUrl;
     const rawQuery = qIdx >= 0 ? rawUrl.slice(qIdx) : "";
 
-    if (req.method === "OPTIONS") {
-      setCorsHeaders(res);
-      res.writeHead(204);
-      res.end();
+    // Keep websites open in a LAN user's browser from reading or controlling the TV
+    if (!isTrustedHostHeader(req.headers.host, bindHost) || !isSameOriginOrAbsent(req)) {
+      sendJson(res, 403, { ok: false, error: "Cross-site request blocked by relay" });
       return;
     }
 
@@ -519,8 +531,8 @@ export function createRelayServer({ rokuIp, rokuPort = 8060, bindHost = "0.0.0.0
     }
 
     if (req.method === "GET" && rawPath === "/") {
-      setCorsHeaders(res);
       res.writeHead(200, {
+        "X-Frame-Options": "DENY",
         "Content-Type": "text/html; charset=utf-8",
         "Content-Length": Buffer.byteLength(webHtml),
       });

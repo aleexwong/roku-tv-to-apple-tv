@@ -29,7 +29,7 @@ This repository is published as an honest engineering reference and toolkit — 
 
 ## Screenshots
 
-Generated with the repo's **built-in 4×-supersampled procedural icons** (no scraped third-party logos, no personal device info). On a real TV, Roku OS provides no public "Up Next" or full-bleed Top Shelf artwork API, so the upper half remains static metadata + ambient glow rather than rich tvOS artwork. *(Drawer previews show 5 apps toggled ON as an example; code defaults to 3 ON: `HDMI 1`, `YouTube`, and `Netflix` plus `Settings`.)*
+Generated with the repo's **built-in 4×-supersampled procedural icons** (no scraped logo files, no personal device info; some icons are code-drawn versions of third-party marks such as Netflix and YouTube). On a real TV, Roku OS provides no public "Up Next" or full-bleed Top Shelf artwork API, so the upper half remains static metadata + ambient glow rather than rich tvOS artwork. *(Drawer previews show 5 apps toggled ON as an example; code defaults to 3 ON: `HDMI 1`, `YouTube`, and `Netflix` plus `Settings`.)*
 
 | Home Screen (6-Column Frosted Dock) | Settings Drawer (`*` / Options) | Home Apps Visibility Toggles |
 |---|---|---|
@@ -175,7 +175,7 @@ ROKU_IP=<TV_IP> npm run debloat
 ROKU_IP=<TV_IP> ROKU_PASS=<DEV_PASS> RELAY_HOST=<RELAY_HOST>:8760 npm run deploy
 ```
 
-> **Security Note:** `companion-relay.mjs` binds `0.0.0.0:8760` with no authentication and permissive CORS (`Access-Control-Allow-Origin: *`) for easy TV/phone access. Run it **only on a trusted LAN**, never port-forward `:8060` or `:8760`, and pass `BIND_HOST=<LAN_IP>` (or `--host <LAN_IP>`) if you want to restrict binding. When finished experimenting, tighten **Control by mobile apps → Network access** back to `Default` or `Disabled`.
+> **Security Note:** `companion-relay.mjs` binds `0.0.0.0:8760` with no authentication for easy TV/phone access, so any device on your network can control the TV through it. It rejects cross-site browser requests (`Origin` check) and unknown host names (`Host` check), so open it by IP address, single-word host name, or `*.local` name. Run it **only on a trusted LAN**, never port-forward `:8060` or `:8760`, and pass `BIND_HOST=<LAN_IP>` (or `--host <LAN_IP>`) if you want to restrict binding. When finished experimenting, tighten **Control by mobile apps → Network access** back to `Default` or `Disabled`.
 
 *(Developer Mode combo on the TV: **Home × 3, Up × 2, Right, Left, Right, Left, Right**. Set **Settings → System → Advanced system settings → Control by mobile apps → Network access → `Permissive`** and restart the TV.)*
 
@@ -184,5 +184,5 @@ ROKU_IP=<TV_IP> ROKU_PASS=<DEV_PASS> RELAY_HOST=<RELAY_HOST>:8760 npm run deploy
 ## License & Trademarks
 
 - Code and documentation are licensed under the [MIT License](LICENSE).
-- Generated zips (`dist/`) and image assets (`channel/images/`) are gitignored; no third-party brand logos are redistributed in this repository.
-- Roku, TCL, Apple TV, Netflix, YouTube, and other referenced names belong to their respective owners and are used solely for identification.
+- Generated zips (`dist/`) and image assets (`channel/images/`) are gitignored, and no official logo files are included. `tools/build.py` draws lookalike icons for some brands (such as Netflix and YouTube), and these appear in `docs/screenshots/`.
+- Roku, TCL, Apple TV, Netflix, YouTube, and other referenced names belong to their respective owners and are used solely for identification. This project is not affiliated with or endorsed by them.

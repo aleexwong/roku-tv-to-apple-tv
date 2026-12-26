@@ -157,3 +157,52 @@ test("path traversal attempt is rejected with 400", async () => {
   });
   assert.equal(raw, 400);
 });
+
+function rawRequest(method, path, headers) {
+  const target = new URL(relayBase);
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      { hostname: target.hostname, port: target.port, path, method, headers },
+      (res) => {
+        res.resume();
+        res.on("end", () => resolve(res));
+      },
+    );
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+test("cross-site browser requests are blocked before reaching the TV", async () => {
+  for (const origin of ["https://evil.example", "http://127.0.0.1:1", "null"]) {
+    for (const [method, path] of [
+      ["GET", "/ecp/device-info"],
+      ["POST", "/ecp/keypress/PowerOff"],
+      ["OPTIONS", "/ecp/keypress/PowerOff"],
+    ]) {
+      lastRokuRequest = null;
+      const res = await rawRequest(method, path, { Origin: origin });
+      assert.equal(res.statusCode, 403);
+      assert.equal(res.headers["access-control-allow-origin"], undefined);
+      assert.equal(lastRokuRequest, null);
+    }
+  }
+});
+
+test("DNS-rebinding Host names are blocked", async () => {
+  lastRokuRequest = null;
+  for (const host of ["evil.example:8760", "192.168.1.5.evil.example", "evil.local.example"]) {
+    const res = await rawRequest("GET", "/ecp/apps", { Host: host });
+    assert.equal(res.statusCode, 403);
+  }
+  assert.equal(lastRokuRequest, null);
+});
+
+test("same-origin web remote requests and LAN host names still work", async () => {
+  const sameOrigin = await rawRequest("POST", "/ecp/keypress/Home", { Origin: relayBase });
+  assert.equal(sameOrigin.statusCode, 200);
+  for (const host of ["192.168.1.100:8760", "localhost:8760", "raspberrypi:8760", "MyMac.local:8760"]) {
+    const res = await rawRequest("GET", "/ecp/apps", { Host: host });
+    assert.equal(res.statusCode, 200);
+  }
+});
