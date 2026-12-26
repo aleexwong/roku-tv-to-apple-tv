@@ -1,0 +1,22 @@
+! Roku OS Software Update Custom Filter Rules (AdGuard Home / NextDNS)
+! Target: TCL 5-Series S535 (Roku TV)
+!
+! IMPORTANT:
+!   Roku bypasses DHCP DNS via hardcoded Google DNS (8.8.8.8 / 8.8.4.4).
+!   Also add a router NAT redirect forcing UDP/TCP port 53 from the TV's static IP
+!   to your AdGuard Home instance, and block outbound DoH/DoT to public resolvers.
+
+! === TIER 1: OTA Software & Firmware Updates ===
+||sw.roku.com^
+||softwareupdate.roku.com^
+||sw-update.cs.roku.com^
+||update.roku.com^
+||software.roku.com^
+||firmware.roku.com^
+
+! === TIER 2: Optional Telemetry / Ads (uncomment with caution) ===
+! May trigger DNS retry storms or break icons/Channel Store/activation.
+! ||logs.roku.com^
+! ||ads.roku.com^
+! ||cooper.roku.com^
+! ||cloudservices.roku.com^

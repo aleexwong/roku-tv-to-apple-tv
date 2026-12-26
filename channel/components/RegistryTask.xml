@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="RegistryTask" extends="Task">
+    <interface>
+        <field id="action" type="string" value="load" />
+        <field id="payload" type="assocarray" />
+        <field id="result" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/RegistryTask.brs" />
+</component>

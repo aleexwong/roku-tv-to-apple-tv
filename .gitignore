@@ -1,0 +1,12 @@
+# Generated build outputs & locally pulled third-party brand icons
+dist/
+channel/images/
+
+# OS / editor / runtime artifacts
+.DS_Store
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+node_modules/

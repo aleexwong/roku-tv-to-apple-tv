@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CCRowItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChanged" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChanged" />
+        <field id="focusPercent" type="float" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/CCRowItem.brs" />
+    <children>
+        <Poster
+            id="rowBg"
+            width="520"
+            height="68"
+            uri="pkg:/images/tvos-row-bg.9.png"
+            visible="true" />
+        <Poster
+            id="focusBg"
+            width="520"
+            height="68"
+            uri="pkg:/images/tvos-row-focus.9.png"
+            visible="false" />
+        <Label
+            id="rowTitle"
+            translation="[24, 0]"
+            width="368"
+            height="68"
+            vertAlign="center"
+            font="font:SmallBoldSystemFont"
+            color="0xF8FAFCFF"
+            maxLines="1"
+            ellipsisText="..."
+            text="" />
+        <Label
+            id="rowValue"
+            translation="[396, 0]"
+            width="102"
+            height="68"
+            horizAlign="right"
+            vertAlign="center"
+            font="font:SmallestBoldSystemFont"
+            color="0x94A3B8FF"
+            text="" />
+    </children>
+</component>

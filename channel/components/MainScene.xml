@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/source/catalog.brs" />
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <children>
+        <!-- Silky ambient Apple TV wallpaper (960x540 hardware upscaled) -->
+        <Poster
+            id="bgWallpaper"
+            width="1920"
+            height="1080"
+            uri="pkg:/images/tvos-bg.jpg" />
+
+        <!-- Per-app tinted ambient Top Shelf glow (9KB VRAM) -->
+        <Poster
+            id="ambientGlow"
+            width="1920"
+            height="460"
+            uri="pkg:/images/tvos-ambient-glow.png"
+            blendColor="0xE509145C" />
+
+        <!-- Smooth bottom fade into wallpaper -->
+        <Poster
+            id="shelfFade"
+            width="1920"
+            height="470"
+            uri="pkg:/images/tvos-shelf-fade.png" />
+
+        <!-- Editorial Apple TV Top Shelf Spotlight -->
+        <Label
+            id="heroKicker"
+            translation="[112, 166]"
+            width="1200"
+            height="28"
+            font="font:TinyBoldSystemFont"
+            color="0xFFFFFF98"
+            text="STREAMING" />
+        <Label
+            id="heroTitle"
+            translation="[112, 198]"
+            width="1400"
+            height="96"
+            font="font:ExtraLargeBoldSystemFont"
+            color="0xFFFFFFFF"
+            maxLines="1"
+            ellipsisText="..."
+            text="Netflix" />
+        <Label
+            id="heroSubtitle"
+            translation="[112, 302]"
+            width="1280"
+            height="38"
+            font="font:SmallSystemFont"
+            color="0xFFFFFFBE"
+            maxLines="1"
+            ellipsisText="..."
+            text="Movies, series and 4K Dolby Vision originals" />
+
+        <!-- Rounded white Apple TV CTA Pill -->
+        <Poster
+            id="ctaPillBg"
+            translation="[112, 366]"
+            width="176"
+            height="48"
+            uri="pkg:/images/tvos-cta-pill.9.png" />
+        <Label
+            id="ctaPillLabel"
+            translation="[112, 366]"
+            width="176"
+            height="48"
+            horizAlign="center"
+            vertAlign="center"
+            font="font:SmallBoldSystemFont"
+            color="0x0B0C10FF"
+            text="Open" />
+
+        <!-- Iconic 6-Column Frosted Glass Top Dock -->
+        <Poster
+            id="dockGlass"
+            translation="[80, 474]"
+            width="1760"
+            height="242"
+            uri="pkg:/images/tvos-dock-glass.9.png" />
+
+        <!-- 10px internal cell bleed so 1.06x scale + ring + shadow + title never clip -->
+        <MarkupGrid
+            id="homeGrid"
+            translation="[102, 488]"
+            numColumns="6"
+            numRows="2"
+            itemSize="[276, 208]"
+            itemSpacing="[12, 22]"
+            itemComponentName="LauncherTile"
+            drawFocusFeedback="false"
+            vertFocusAnimationStyle="floatingFocus" />
+
+        <!-- Subtle floating frosted toast pill -->
+        <Group id="toastGroup" translation="[580, 964]" visible="false">
+            <Poster
+                id="toastBg"
+                width="760"
+                height="64"
+                uri="pkg:/images/tvos-toast.9.png" />
+            <Label
+                id="toastLabel"
+                translation="[28, 8]"
+                width="704"
+                height="48"
+                horizAlign="center"
+                vertAlign="center"
+                wrap="true"
+                maxLines="2"
+                font="font:SmallestBoldSystemFont"
+                color="0xFFFFFFFF"
+                text="" />
+        </Group>
+
+        <!-- Dimmer behind Settings drawer -->
+        <Rectangle
+            id="ccScrim"
+            width="1920"
+            height="1080"
+            color="0x00000088"
+            visible="false" />
+
+        <!-- Slide-Over Apple TV Settings Drawer -->
+        <Group id="ccDrawer" translation="[1276, 44]" visible="false">
+            <Poster
+                id="ccBg"
+                width="600"
+                height="992"
+                uri="pkg:/images/tvos-drawer.9.png" />
+            <Label
+                id="ccTitle"
+                translation="[44, 42]"
+                width="368"
+                height="48"
+                font="font:LargeBoldSystemFont"
+                color="0xFFFFFFFF"
+                maxLines="1"
+                ellipsisText="..."
+                text="Settings" />
+            <Label
+                id="clockLabel"
+                translation="[360, 44]"
+                width="196"
+                height="42"
+                horizAlign="right"
+                vertAlign="center"
+                font="font:MediumSystemFont"
+                color="0xFFFFFFB8"
+                text="" />
+            <Rectangle
+                id="ccDivider"
+                translation="[40, 108]"
+                width="520"
+                height="1"
+                color="0xFFFFFF22" />
+            <Group id="ccListClip" translation="[40, 128]" clippingRect="[0, 0, 520, 814]">
+                <MarkupList
+                    id="ccList"
+                    itemSize="[520, 68]"
+                    itemSpacing="[0, 8]"
+                    numRows="10"
+                    wrapDividerHeight="0"
+                    wrapDividerBitmapUri="pkg:/images/transparent.png"
+                    itemComponentName="CCRowItem"
+                    drawFocusFeedback="false" />
+            </Group>
+        </Group>
+
+        <Timer id="clockTimer" repeat="true" duration="30" />
+        <Timer id="toastTimer" repeat="false" duration="4" />
+    </children>
+</component>

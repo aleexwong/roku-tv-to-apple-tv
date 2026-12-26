@@ -1,0 +1,16 @@
+{
+  "name": "roku-side-launcher-tcl535",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Sideloaded Roku Side Launcher channel and companion tooling tailored for the TCL 5-Series S535 4K QLED Roku TV.",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "validate": "python3 tests/validate.py",
+    "test:relay": "node --test tests/relay.test.mjs",
+    "test": "npm run build && npm run validate && npm run test:relay",
+    "discover": "node tools/discover.mjs",
+    "debloat": "node tools/debloat-assist.mjs",
+    "relay": "node tools/companion-relay.mjs",
+    "deploy": "bash tools/deploy.sh"
+  }
+}

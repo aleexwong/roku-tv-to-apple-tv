@@ -1,0 +1,38 @@
+# Roku OS Software Update Blocklist (Pi-hole / Router DNS)
+# Target: TCL 5-Series S535 (Roku TV)
+#
+# IMPORTANT:
+#   Roku devices use hardcoded DNS (8.8.8.8 / 8.8.4.4) and sometimes DoH fallback.
+#   Pair this blocklist with a router NAT redirect forcing all UDP/TCP port 53 from
+#   the TV's static IP to your Pi-hole/local DNS server, and block outbound DoH/DoT
+#   to 8.8.8.8, 8.8.4.4, 1.1.1.1, and 1.0.0.1.
+#   Manual "Check now" updates will typically show Error 003 once blocked.
+
+# ==============================================================================
+# TIER 1: OTA Software / Firmware Update Domains (exact host blocks)
+# ==============================================================================
+softwareupdate.roku.com
+sw-update.cs.roku.com
+update.roku.com
+software.roku.com
+firmware.roku.com
+
+# ==============================================================================
+# TIER 1 REGEX (add inside Pi-hole > Domains > Regex filter — NOT hosts file!)
+# ==============================================================================
+# (^|\.)sw\.roku\.com$
+# (^|\.)softwareupdate\.roku\.com$
+
+# ==============================================================================
+# TIER 2: OPTIONAL Telemetry / Logging / Ad Domains (uncomment only if desired)
+# Caveat: Aggressive blocking may cause DNS query storms or break icons/channel
+# store/activation. Do NOT uncomment unless you test your streaming apps after.
+# ==============================================================================
+# cooper.roku.com
+# cloudservices.roku.com
+# liberty.logs.roku.com
+# scribe.logs.roku.com
+# ravm.tv
+# p.ads.roku.com
+# (^|\.)logs\.roku\.com$
+# (^|\.)ads\.roku\.com$
